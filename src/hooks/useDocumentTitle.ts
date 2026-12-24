@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const APP_NAME = 'Designed to Scale';
+const APP_NAME = 'SystemVerse';
 
 /**
  * Keeps the browser tab title synchronized with the active route.

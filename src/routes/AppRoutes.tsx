@@ -4,6 +4,7 @@ import { SignInPage } from '../pages/Auth/SignInPage';
 import { BooksPage } from '../pages/Books/BooksPage';
 import { ChallengesPage } from '../pages/Challenges/ChallengesPage';
 import { HomePage } from '../pages/Home/HomePage';
+import { ChapterPage } from '../pages/Learn/ChapterPage';
 import { LearnPage } from '../pages/Learn/LearnPage';
 import { ModuleOverviewPage } from '../pages/Learn/ModuleOverviewPage';
 import { NotFoundPage } from '../pages/NotFound/NotFoundPage';
@@ -16,7 +17,8 @@ export function AppRoutes() {
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/learn" element={<LearnPage />} />
-        <Route path="/learn/:slug" element={<ModuleOverviewPage />} />
+        <Route path="/learn/:moduleId" element={<ModuleOverviewPage />} />
+        <Route path="/learn/:moduleId/:chapterId" element={<ChapterPage />} />
         <Route path="/lab" element={<SystemDesignLabPage />} />
         <Route path="/lab/workspace" element={<LabWorkspacePage />} />
         <Route path="/challenges" element={<ChallengesPage />} />

@@ -1,0 +1,138 @@
+import { defineModule, makeDuration } from './types';
+
+export const module05 = defineModule({
+  id: 'caching-and-performance-optimization',
+  number: 5,
+  title: 'Caching and Performance Optimization',
+  shortDescription:
+    'Accelerate reads and shield databases with caching layers, Redis internals, write policies, eviction, and stampede defense.',
+  description:
+    'Caching is one of the highest-leverage levers in scalable engineering—and one of the easiest ways to introduce subtle stale-data bugs. This module covers where caches belong, how Redis operates, read/write synchronization strategies, eviction math, and stampede protection.',
+  difficulty: 'Beginner',
+  iconId: 'zap',
+  learningObjectives: [
+    { id: 'm5-obj-1', text: 'Place caches strategically across client, CDN, application, and database layers.' },
+    { id: 'm5-obj-2', text: 'Compare cache-aside, read-through, write-through, and write-back trade-offs.' },
+    { id: 'm5-obj-3', text: 'Select suitable TTLs and eviction policies such as LRU and LFU.' },
+    { id: 'm5-obj-4', text: 'Protect origin databases from thundering herds and cold-cache failures.' },
+  ],
+  chapters: [
+    {
+      id: 'introduction-to-caching',
+      number: 1,
+      title: 'Introduction to Caching',
+      description: 'Explore locality of reference, cache hit ratios, Zipfian workloads, and why caching trims both tail latency and database spend.',
+      estimatedDuration: makeDuration(16),
+      difficulty: 'Beginner',
+      keywords: ['Hit Ratio', 'Locality', 'Memory', 'Latency'],
+      learningObjectives: [
+        { id: 'm5-c1-o1', text: 'Compute effective average latency from hit ratio, hit cost, and miss cost.' },
+        { id: 'm5-c1-o2', text: 'Recognize workloads that benefit poorly from caching.' },
+      ],
+    },
+    {
+      id: 'caching-layers',
+      number: 2,
+      title: 'Caching Layers',
+      description: 'Map browser caches, edge CDNs, API gateways, in-process L1 caches, distributed L2 caches, and database buffer pools.',
+      estimatedDuration: makeDuration(20),
+      difficulty: 'Beginner',
+      keywords: ['L1/L2 Cache', 'Browser Cache', 'CDN', 'Buffer Pool'],
+      learningObjectives: [
+        { id: 'm5-c2-o1', text: 'Differentiate local in-memory caches from shared distributed clusters.' },
+        { id: 'm5-c2-o2', text: 'Trace how layered caches minimize cross-network round trips.' },
+      ],
+    },
+    {
+      id: 'redis-architecture',
+      number: 3,
+      title: 'Redis Architecture',
+      description: 'Inspect Redis single-threaded event loop, core data structures, RDB/AOF persistence, Sentinel failover, and cluster hash slots.',
+      estimatedDuration: makeDuration(26),
+      difficulty: 'Intermediate',
+      keywords: ['Redis', 'Event Loop', 'Hash Slots', 'RDB/AOF'],
+      learningObjectives: [
+        { id: 'm5-c3-o1', text: 'Explain how Redis achieves high throughput with low locking overhead.' },
+        { id: 'm5-c3-o2', text: 'Choose appropriate Redis structures (hashes, sorted sets, streams).' },
+      ],
+    },
+    {
+      id: 'cache-aside-pattern',
+      number: 4,
+      title: 'Cache-Aside Pattern',
+      description: 'Walk through lazy loading reads, cache misses, write-delete ordering, and handling race conditions during concurrent updates.',
+      estimatedDuration: makeDuration(20),
+      difficulty: 'Beginner',
+      keywords: ['Lazy Loading', 'Cache Miss', 'Race Condition', 'App-Managed'],
+      learningObjectives: [
+        { id: 'm5-c4-o1', text: 'Trace read and write paths under the cache-aside strategy.' },
+        { id: 'm5-c4-o2', text: 'Prevent stale overwrites by deleting keys instead of updating in place.' },
+      ],
+    },
+    {
+      id: 'read-through-and-write-through',
+      number: 5,
+      title: 'Read-Through and Write-Through',
+      description: 'Centralize synchronization inside a caching tier to simplify app code while weighing extra write latency and cold entries.',
+      estimatedDuration: makeDuration(20),
+      difficulty: 'Beginner',
+      keywords: ['Read-Through', 'Write-Through', 'Consistency', 'Write Path'],
+      learningObjectives: [
+        { id: 'm5-c5-o1', text: 'Contrast application-managed cache-aside against read-through proxies.' },
+        { id: 'm5-c5-o2', text: 'Measure the write latency penalty of synchronous write-through updates.' },
+      ],
+    },
+    {
+      id: 'write-back-caching',
+      number: 6,
+      title: 'Write-Back Caching',
+      description: 'Batch and coalesce high-frequency writes asynchronously in cache before flushing to disk—trading speed for durability risk.',
+      estimatedDuration: makeDuration(20),
+      difficulty: 'Intermediate',
+      keywords: ['Write-Behind', 'Batching', 'Durability', 'Coalescing'],
+      learningObjectives: [
+        { id: 'm5-c6-o1', text: 'Identify write-heavy metrics and counters well suited to write-back.' },
+        { id: 'm5-c6-o2', text: 'Mitigate data loss risks on sudden cache node crashes.' },
+      ],
+    },
+    {
+      id: 'cache-invalidation',
+      number: 7,
+      title: 'Cache Invalidation',
+      description: 'Manage versioned keys, event-driven purging, soft deletes, and bounded staleness windows without breaking throughput.',
+      estimatedDuration: makeDuration(22),
+      difficulty: 'Intermediate',
+      keywords: ['Invalidation', 'Key Versioning', 'Pub/Sub Purge', 'Stale Data'],
+      learningObjectives: [
+        { id: 'm5-c7-o1', text: 'Evaluate explicit invalidation vs short TTL expiry vs key versioning.' },
+        { id: 'm5-c7-o2', text: 'Coordinate cache invalidations reliably across microservice boundaries.' },
+      ],
+    },
+    {
+      id: 'ttl-and-eviction-policies',
+      number: 8,
+      title: 'TTL and Eviction Policies',
+      description: 'Compare LRU, LFU, FIFO, and random eviction policies, jittered TTL expiration, and memory fragmentation traps.',
+      estimatedDuration: makeDuration(18),
+      difficulty: 'Beginner',
+      keywords: ['TTL', 'LRU', 'LFU', 'Jitter', 'Memory'],
+      learningObjectives: [
+        { id: 'm5-c8-o1', text: 'Select LRU vs LFU based on recency versus long-term popularity.' },
+        { id: 'm5-c8-o2', text: 'Use TTL jitter to avoid synchronized mass expirations.' },
+      ],
+    },
+    {
+      id: 'cache-stampede-and-cache-warming',
+      number: 9,
+      title: 'Cache Stampede and Cache Warming',
+      description: 'Stop thundering herds via request coalescing, mutex locking, probabilistic early refresh, and proactive warm-up pipelines.',
+      estimatedDuration: makeDuration(22),
+      difficulty: 'Intermediate',
+      keywords: ['Thundering Herd', 'Singleflight', 'Pre-Warming', 'Locks'],
+      learningObjectives: [
+        { id: 'm5-c9-o1', text: 'Explain how a single hot-key expiration can overwhelm a primary database.' },
+        { id: 'm5-c9-o2', text: 'Apply singleflight coalescing and pre-warming during deployments.' },
+      ],
+    },
+  ],
+});

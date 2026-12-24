@@ -1,173 +1,163 @@
-import type { CurriculumModule } from '../../types';
+import { module01 } from './module-01';
+import { module02 } from './module-02';
+import { module03 } from './module-03';
+import { module04 } from './module-04';
+import { module05 } from './module-05';
+import { module06 } from './module-06';
+import { module07 } from './module-07';
+import { module08 } from './module-08';
+import { module09 } from './module-09';
+import { module10 } from './module-10';
+import { module11 } from './module-11';
+import { module12 } from './module-12';
+import { module13 } from './module-13';
+import {
+  formatDuration,
+  type Chapter,
+  type ChapterReference,
+  type CurriculumStats,
+  type Difficulty,
+  type Module,
+} from './types';
 
-export const curriculumModules: CurriculumModule[] = [
-  {
-    id: 1,
-    number: '01',
-    slug: 'foundations-of-system-design',
-    title: 'Foundations of System Design',
-    description:
-      'Learn how to reason about scalability, latency, throughput, availability, and core architectural trade-offs before writing a single diagram.',
-    difficulty: 'Beginner',
-    chaptersCount: 6,
-    progress: 0,
-    topics: ['Scalability', 'Latency vs. Throughput', 'CAP Basics', 'Estimation'],
-    estimatedTime: '3h 30m',
-  },
-  {
-    id: 2,
-    number: '02',
-    slug: 'networking-and-internet-fundamentals',
-    title: 'Networking and Internet Fundamentals',
-    description:
-      'Trace how requests travel across the internet through DNS resolution, TCP/UDP transport, TLS handshakes, HTTP/2, HTTP/3, and WebSockets.',
-    difficulty: 'Beginner',
-    chaptersCount: 7,
-    progress: 0,
-    topics: ['DNS', 'TCP/UDP', 'HTTP/3', 'Reverse Proxies'],
-    estimatedTime: '4h 15m',
-  },
-  {
-    id: 3,
-    number: '03',
-    slug: 'load-balancing-and-traffic-management',
-    title: 'Load Balancing and Traffic Management',
-    description:
-      'Distribute incoming requests reliably using Layer 4 and Layer 7 load balancers, health checks, rate limiting, and global traffic routing.',
-    difficulty: 'Beginner',
-    chaptersCount: 5,
-    progress: 0,
-    topics: ['L4 vs L7', 'Consistent Hashing', 'Rate Limiting', 'Anycast'],
-    estimatedTime: '3h 00m',
-  },
-  {
-    id: 4,
-    number: '04',
-    slug: 'databases-and-data-storage',
-    title: 'Databases and Data Storage',
-    description:
-      'Compare relational, document, key-value, wide-column, and object storage engines alongside indexing, replication, and partitioning strategies.',
-    difficulty: 'Intermediate',
-    chaptersCount: 9,
-    progress: 0,
-    topics: ['ACID & Indexing', 'Sharding', 'Replication', 'NoSQL Trade-offs'],
-    estimatedTime: '6h 00m',
-  },
-  {
-    id: 5,
-    number: '05',
-    slug: 'caching-and-performance-optimization',
-    title: 'Caching and Performance Optimization',
-    description:
-      'Cut tail latency and shield databases with CDNs, in-memory caches, invalidation strategies, write-through patterns, and stampede protection.',
-    difficulty: 'Intermediate',
-    chaptersCount: 6,
-    progress: 0,
-    topics: ['CDN Edge Caching', 'Cache-Aside', 'Eviction Policies', 'Redis'],
-    estimatedTime: '3h 45m',
-  },
-  {
-    id: 6,
-    number: '06',
-    slug: 'message-queues-and-asynchronous-communication',
-    title: 'Message Queues and Asynchronous Communication',
-    description:
-      'Decouple producers from consumers using event streams, task queues, dead-letter handling, backpressure, and idempotent processing.',
-    difficulty: 'Intermediate',
-    chaptersCount: 6,
-    progress: 0,
-    topics: ['Pub/Sub', 'Event Logs', 'Delivery Guarantees', 'Backpressure'],
-    estimatedTime: '4h 00m',
-  },
-  {
-    id: 7,
-    number: '07',
-    slug: 'distributed-systems',
-    title: 'Distributed Systems',
-    description:
-      'Navigate partial failures, consensus protocols, logical clocks, leader election, distributed locks, and consistency models at scale.',
-    difficulty: 'Advanced',
-    chaptersCount: 8,
-    progress: 0,
-    topics: ['Consensus & Raft', 'Vector Clocks', 'Quorums', 'Split-Brain'],
-    estimatedTime: '5h 30m',
-  },
-  {
-    id: 8,
-    number: '08',
-    slug: 'microservices-and-system-architecture',
-    title: 'Microservices and System Architecture',
-    description:
-      'Design clear service boundaries, API gateways, schema contracts, saga workflows, and know when a modular monolith beats microservices.',
-    difficulty: 'Intermediate',
-    chaptersCount: 7,
-    progress: 0,
-    topics: ['API Gateways', 'Service Discovery', 'Sagas', 'Modular Monoliths'],
-    estimatedTime: '4h 30m',
-  },
-  {
-    id: 9,
-    number: '09',
-    slug: 'system-reliability-and-observability',
-    title: 'System Reliability and Observability',
-    description:
-      'Keep production systems resilient with SLIs/SLOs, structured logging, distributed tracing, circuit breakers, and graceful degradation.',
-    difficulty: 'Intermediate',
-    chaptersCount: 6,
-    progress: 0,
-    topics: ['SLOs & Error Budgets', 'Tracing', 'Circuit Breakers', 'Chaos'],
-    estimatedTime: '3h 50m',
-  },
-  {
-    id: 10,
-    number: '10',
-    slug: 'security-in-system-design',
-    title: 'Security in System Design',
-    description:
-      'Protect distributed APIs and user data through zero-trust boundaries, OAuth 2.0/OIDC, secrets management, mTLS, and DDoS mitigation.',
-    difficulty: 'Intermediate',
-    chaptersCount: 5,
-    progress: 0,
-    topics: ['Zero Trust', 'OAuth 2.0 & JWT', 'mTLS', 'DDoS Defense'],
-    estimatedTime: '3h 15m',
-  },
-  {
-    id: 11,
-    number: '11',
-    slug: 'cloud-and-infrastructure',
-    title: 'Cloud and Infrastructure',
-    description:
-      'Architect multi-AZ and multi-region deployments using containers, autoscaling policies, orchestration, serverless compute, and IaC.',
-    difficulty: 'Advanced',
-    chaptersCount: 7,
-    progress: 0,
-    topics: ['Multi-Region', 'Kubernetes', 'Autoscaling', 'Cost Efficiency'],
-    estimatedTime: '4h 45m',
-  },
-  {
-    id: 12,
-    number: '12',
-    slug: 'advanced-system-design-patterns',
-    title: 'Advanced System Design Patterns',
-    description:
-      'Apply battle-tested blueprints including CQRS, event sourcing, cell-based architectures, scatter-gather, and leader-follower coordination.',
-    difficulty: 'Advanced',
-    chaptersCount: 6,
-    progress: 0,
-    topics: ['CQRS', 'Event Sourcing', 'Cell Architecture', 'Bulkheads'],
-    estimatedTime: '4h 20m',
-  },
-  {
-    id: 13,
-    number: '13',
-    slug: 'real-world-system-design-case-studies',
-    title: 'Real-World System Design Case Studies',
-    description:
-      'Walk end-to-end through production-inspired architectures for feeds, real-time messaging, video pipelines, search engines, and marketplaces.',
-    difficulty: 'Advanced',
-    chaptersCount: 8,
-    progress: 0,
-    topics: ['Feed Fan-Out', 'Streaming Media', 'Geo Indexing', 'Payments'],
-    estimatedTime: '6h 15m',
-  },
+export const curriculumModules: Module[] = [
+  module01,
+  module02,
+  module03,
+  module04,
+  module05,
+  module06,
+  module07,
+  module08,
+  module09,
+  module10,
+  module11,
+  module12,
+  module13,
 ];
+
+export const difficultyOrder: ReadonlyArray<Difficulty> = [
+  'Beginner',
+  'Intermediate',
+  'Advanced',
+];
+
+export const difficultyTrackMeta: Record<
+  Difficulty,
+  {
+    step: string;
+    title: string;
+    subtitle: string;
+    description: string;
+  }
+> = {
+  Beginner: {
+    step: 'TRACK 01',
+    title: 'Beginner',
+    subtitle: 'Foundations & Core Infrastructure',
+    description:
+      'Build rock-solid intuition for estimation, networking, load balancing, databases, and caching before coordinating distributed state.',
+  },
+  Intermediate: {
+    step: 'TRACK 02',
+    title: 'Intermediate',
+    subtitle: 'Distributed Systems & Production Operations',
+    description:
+      'Master asynchronous messaging, consensus, microservices, observability, security, and cloud infrastructure for resilient platforms.',
+  },
+  Advanced: {
+    step: 'TRACK 03',
+    title: 'Advanced',
+    subtitle: 'Specialized Patterns & Real-World Capstones',
+    description:
+      'Synthesize hyper-scale design patterns and walk through 14 iconic production architectures end to end.',
+  },
+};
+
+export function getCurriculumStats(modules: Module[] = curriculumModules): CurriculumStats {
+  const totalChapters = modules.reduce((sum, mod) => sum + mod.chapterCount, 0);
+  const totalMinutes = modules.reduce(
+    (sum, mod) => sum + mod.estimatedDuration.minutes,
+    0
+  );
+  const levels = new Set(modules.map((mod) => mod.difficulty));
+
+  return {
+    totalModules: modules.length,
+    totalChapters,
+    difficultyLevels: levels.size,
+    totalMinutes,
+    totalDurationLabel: formatDuration(totalMinutes),
+  };
+}
+
+export function getModuleById(moduleId?: string): Module | undefined {
+  if (!moduleId) return undefined;
+  return curriculumModules.find((mod) => mod.id === moduleId);
+}
+
+export function getChapterByIds(
+  moduleId?: string,
+  chapterId?: string
+): { module: Module; chapter: Chapter; chapterIndex: number } | undefined {
+  const mod = getModuleById(moduleId);
+  if (!mod || !chapterId) return undefined;
+
+  const chapterIndex = mod.chapters.findIndex((ch) => ch.id === chapterId);
+  if (chapterIndex === -1) return undefined;
+
+  return {
+    module: mod,
+    chapter: mod.chapters[chapterIndex],
+    chapterIndex,
+  };
+}
+
+export function getAdjacentModules(moduleId: string): {
+  previous: Module | null;
+  next: Module | null;
+} {
+  const index = curriculumModules.findIndex((mod) => mod.id === moduleId);
+  if (index === -1) {
+    return { previous: null, next: null };
+  }
+  return {
+    previous: index > 0 ? curriculumModules[index - 1] : null,
+    next: index < curriculumModules.length - 1 ? curriculumModules[index + 1] : null,
+  };
+}
+
+/**
+ * Resolves previous and next chapters cleanly across module boundaries.
+ */
+export function getAdjacentChapters(
+  moduleId: string,
+  chapterId: string
+): {
+  previous: ChapterReference | null;
+  next: ChapterReference | null;
+} {
+  const flatChapters: ChapterReference[] = curriculumModules.flatMap((mod) =>
+    mod.chapters.map((chapter) => ({
+      moduleId: mod.id,
+      moduleNumber: mod.number,
+      moduleTitle: mod.title,
+      chapter,
+    }))
+  );
+
+  const index = flatChapters.findIndex(
+    (item) => item.moduleId === moduleId && item.chapter.id === chapterId
+  );
+
+  if (index === -1) {
+    return { previous: null, next: null };
+  }
+
+  return {
+    previous: index > 0 ? flatChapters[index - 1] : null,
+    next: index < flatChapters.length - 1 ? flatChapters[index + 1] : null,
+  };
+}
+
+export * from './types';

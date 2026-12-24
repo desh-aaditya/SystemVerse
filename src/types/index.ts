@@ -2,18 +2,15 @@ export type Theme = 'light' | 'dark';
 
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced';
 
-export interface CurriculumModule {
-  id: number;
-  number: string;
-  slug: string;
-  title: string;
-  description: string;
-  difficulty: Difficulty;
-  chaptersCount: number;
-  progress: number;
-  topics: string[];
-  estimatedTime: string;
-}
+export type {
+  Chapter,
+  ChapterReference,
+  CurriculumStats,
+  EstimatedDuration,
+  LearningObjective,
+  Module,
+  ModuleIconId,
+} from '../data/curriculum/types';
 
 export type BookCategory =
   | 'Distributed Systems'

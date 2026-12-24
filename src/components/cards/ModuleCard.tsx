@@ -1,15 +1,18 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Clock } from 'lucide-react';
-import type { CurriculumModule } from '../../types';
-import { Badge, getDifficultyBadgeVariant } from '../common/Badge';
+import { padNumber, type Module } from '../../data/curriculum/types';
+import { CurriculumIcon } from '../curriculum/CurriculumIcon';
+import { DifficultyBadge } from '../curriculum/DifficultyBadge';
 import { Card } from '../common/Card';
 import { buttonClasses } from '../common/Button';
 
 export interface ModuleCardProps {
-  module: CurriculumModule;
+  module: Module;
 }
 
 export function ModuleCard({ module }: ModuleCardProps) {
+  const modLabel = padNumber(module.number);
+
   return (
     <Card
       interactive
@@ -18,12 +21,15 @@ export function ModuleCard({ module }: ModuleCardProps) {
     >
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-lg border border-bp-border bg-bp-surface-secondary px-2.5 py-1 font-mono text-xs font-semibold text-bp-primary">
-            MOD {module.number}
-          </span>
-          <Badge variant={getDifficultyBadgeVariant(module.difficulty)}>
-            {module.difficulty}
-          </Badge>
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-bp-primary/25 bg-bp-primary-soft text-bp-primary">
+              <CurriculumIcon iconId={module.iconId} className="h-[18px] w-[18px]" />
+            </div>
+            <span className="inline-flex items-center rounded-lg border border-bp-border bg-bp-surface-secondary px-2 py-0.5 font-mono text-[11px] font-semibold text-bp-muted">
+              MOD {modLabel}
+            </span>
+          </div>
+          <DifficultyBadge difficulty={module.difficulty} />
         </div>
 
         <div className="space-y-2">
@@ -31,56 +37,25 @@ export function ModuleCard({ module }: ModuleCardProps) {
             {module.title}
           </h3>
           <p className="text-sm leading-relaxed text-bp-muted">
-            {module.description}
+            {module.shortDescription}
           </p>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {module.topics.slice(0, 3).map((topic) => (
-            <span
-              key={topic}
-              className="rounded-md bg-bp-surface-secondary px-2 py-0.5 font-mono text-[11px] text-bp-muted"
-            >
-              {topic}
-            </span>
-          ))}
         </div>
       </div>
 
       <div className="space-y-4 border-t border-bp-border pt-4">
         <div className="flex items-center justify-between text-xs text-bp-muted">
           <span className="inline-flex items-center gap-1.5 font-mono">
-            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-            {module.chaptersCount} chapters
+            <BookOpen className="h-3.5 w-3.5 text-bp-primary" aria-hidden="true" />
+            {module.chapterCount} {module.chapterCount === 1 ? 'chapter' : 'chapters'}
           </span>
           <span className="inline-flex items-center gap-1.5 font-mono">
-            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-            {module.estimatedTime}
+            <Clock className="h-3.5 w-3.5 text-bp-secondary" aria-hidden="true" />
+            {module.estimatedDuration.label}
           </span>
-        </div>
-
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between font-mono text-[11px]">
-            <span className="text-bp-muted">Progress</span>
-            <span className="text-bp-text">{module.progress}%</span>
-          </div>
-          <div
-            className="h-1.5 w-full overflow-hidden rounded-full bg-bp-surface-secondary"
-            role="progressbar"
-            aria-valuenow={module.progress}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label={`${module.title} progress`}
-          >
-            <div
-              className="h-full rounded-full bg-bp-primary transition-all duration-300"
-              style={{ width: `${module.progress}%` }}
-            />
-          </div>
         </div>
 
         <Link
-          to={`/learn/${module.slug}`}
+          to={`/learn/${module.id}`}
           className={buttonClasses({
             variant: 'outline',
             size: 'sm',

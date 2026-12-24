@@ -1,0 +1,138 @@
+import { defineModule, makeDuration } from './types';
+
+export const module03 = defineModule({
+  id: 'load-balancing-and-traffic-management',
+  number: 3,
+  title: 'Load Balancing and Traffic Management',
+  shortDescription:
+    'Distribute, protect, and shape incoming traffic with L4/L7 balancers, rate limiters, consistent hashing, and circuit breakers.',
+  description:
+    'Scaling out only works when incoming traffic is distributed fairly and degraded backends are isolated quickly. This module explores traffic routing layers, balancing algorithms, reverse proxies, defensive rate limiting, consistent hashing rings, and resilience patterns.',
+  difficulty: 'Beginner',
+  iconId: 'network',
+  learningObjectives: [
+    { id: 'm3-obj-1', text: 'Choose between Layer 4 and Layer 7 load balancers for performance vs smart routing.' },
+    { id: 'm3-obj-2', text: 'Match traffic routing algorithms to heterogeneous server capacities and workloads.' },
+    { id: 'm3-obj-3', text: 'Design distributed rate limiters to protect downstream APIs against bursts and abuse.' },
+    { id: 'm3-obj-4', text: 'Apply consistent hashing and circuit breakers to prevent cascading failures.' },
+  ],
+  chapters: [
+    {
+      id: 'introduction-to-load-balancing',
+      number: 1,
+      title: 'Introduction to Load Balancing',
+      description: 'Understand how load balancers eliminate single server bottlenecks, improve availability, and sit across client, app, and data tiers.',
+      estimatedDuration: makeDuration(16),
+      difficulty: 'Beginner',
+      keywords: ['High Availability', 'Traffic Distribution', 'VIP', 'Pools'],
+      learningObjectives: [
+        { id: 'm3-c1-o1', text: 'Explain how load balancers improve both throughput and fault tolerance.' },
+        { id: 'm3-c1-o2', text: 'Identify active-passive vs active-active load balancer redundancy.' },
+      ],
+    },
+    {
+      id: 'layer-4-vs-layer-7-load-balancing',
+      number: 2,
+      title: 'Layer 4 vs Layer 7 Load Balancing',
+      description: 'Compare packet-level TCP/UDP forwarding with application-aware HTTP routing, TLS termination, and header inspection.',
+      estimatedDuration: makeDuration(20),
+      difficulty: 'Beginner',
+      keywords: ['L4', 'L7', 'TLS Termination', 'Path Routing'],
+      learningObjectives: [
+        { id: 'm3-c2-o1', text: 'Distinguish transport-layer forwarding speed from L7 routing flexibility.' },
+        { id: 'm3-c2-o2', text: 'Design layered architectures combining L4 frontends with L7 proxies.' },
+      ],
+    },
+    {
+      id: 'load-balancing-algorithms',
+      number: 3,
+      title: 'Load Balancing Algorithms',
+      description: 'Evaluate round robin, weighted round robin, least connections, least response time, and IP hash routing behaviors.',
+      estimatedDuration: makeDuration(20),
+      difficulty: 'Beginner',
+      keywords: ['Round Robin', 'Least Connections', 'Weighted', 'IP Hash'],
+      learningObjectives: [
+        { id: 'm3-c3-o1', text: 'Select the right algorithm for uneven request durations or instance sizes.' },
+        { id: 'm3-c3-o2', text: 'Recognize sticky-session pitfalls and hot-spot risks with IP hashing.' },
+      ],
+    },
+    {
+      id: 'reverse-proxies',
+      number: 4,
+      title: 'Reverse Proxies',
+      description: 'Contrast forward and reverse proxies and explore SSL offloading, compression, static serving, and security masking.',
+      estimatedDuration: makeDuration(18),
+      difficulty: 'Beginner',
+      keywords: ['Reverse Proxy', 'Forward Proxy', 'NGINX', 'Compression'],
+      learningObjectives: [
+        { id: 'm3-c4-o1', text: 'Separate client-facing forward proxies from origin-protecting reverse proxies.' },
+        { id: 'm3-c4-o2', text: 'Leverage reverse proxies for centralized TLS, logging, and caching.' },
+      ],
+    },
+    {
+      id: 'health-checks',
+      number: 5,
+      title: 'Health Checks',
+      description: 'Design liveness, readiness, and deep dependency probes that remove unhealthy nodes without triggering false-positive outages.',
+      estimatedDuration: makeDuration(16),
+      difficulty: 'Beginner',
+      keywords: ['Liveness', 'Readiness', 'Active Probes', 'Failover'],
+      learningObjectives: [
+        { id: 'm3-c5-o1', text: 'Differentiate shallow liveness probes from readiness checks.' },
+        { id: 'm3-c5-o2', text: 'Tune probe intervals and thresholds to prevent flapping.' },
+      ],
+    },
+    {
+      id: 'rate-limiting',
+      number: 6,
+      title: 'Rate Limiting',
+      description: 'Protect APIs against noisy neighbors, traffic spikes, and abuse with local, edge, and Redis-backed distributed limiters.',
+      estimatedDuration: makeDuration(22),
+      difficulty: 'Beginner',
+      keywords: ['Throttling', 'HTTP 429', 'Quotas', 'Distributed Counters'],
+      learningObjectives: [
+        { id: 'm3-c6-o1', text: 'Place rate limiters effectively across edge, gateway, and service layers.' },
+        { id: 'm3-c6-o2', text: 'Handle synchronization trade-offs across multiple limiter nodes.' },
+      ],
+    },
+    {
+      id: 'token-bucket-and-leaky-bucket',
+      number: 7,
+      title: 'Token Bucket and Leaky Bucket',
+      description: 'Compare token bucket, leaky bucket, fixed window, and sliding window log/counter algorithms under bursty workloads.',
+      estimatedDuration: makeDuration(24),
+      difficulty: 'Intermediate',
+      keywords: ['Token Bucket', 'Leaky Bucket', 'Sliding Window', 'Burst'],
+      learningObjectives: [
+        { id: 'm3-c7-o1', text: 'Contrast burst tolerance in token buckets vs smooth pacing in leaky buckets.' },
+        { id: 'm3-c7-o2', text: 'Diagnose boundary-burst flaws in naive fixed-window counters.' },
+      ],
+    },
+    {
+      id: 'consistent-hashing',
+      number: 8,
+      title: 'Consistent Hashing',
+      description: 'Minimize key remapping when servers join or fail using hash rings, virtual nodes, and bounded-load balancing.',
+      estimatedDuration: makeDuration(26),
+      difficulty: 'Intermediate',
+      keywords: ['Hash Ring', 'Virtual Nodes', 'Rebalancing', 'Sharding'],
+      learningObjectives: [
+        { id: 'm3-c8-o1', text: 'Explain why modulo hashing fails when cluster membership changes.' },
+        { id: 'm3-c8-o2', text: 'Use virtual nodes to smooth skew and speed node replacement.' },
+      ],
+    },
+    {
+      id: 'circuit-breaker-pattern',
+      number: 9,
+      title: 'Circuit Breaker Pattern',
+      description: 'Understand closed, open, and half-open state machines that fail fast and give struggling dependencies room to recover.',
+      estimatedDuration: makeDuration(20),
+      difficulty: 'Intermediate',
+      keywords: ['Closed/Open/Half-Open', 'Fail Fast', 'Resilience', 'Timeouts'],
+      learningObjectives: [
+        { id: 'm3-c9-o1', text: 'Trace transitions between closed, open, and half-open circuit states.' },
+        { id: 'm3-c9-o2', text: 'Combine circuit breakers with timeouts and fallback responses.' },
+      ],
+    },
+  ],
+});

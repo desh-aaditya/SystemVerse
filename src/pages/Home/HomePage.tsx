@@ -200,12 +200,12 @@ export function HomePage() {
         </PageContainer>
       </section>
 
-      {/* 1. WHAT IS DESIGNED TO SCALE? */}
+      {/* 1. WHAT IS SYSTEMVERSE? */}
       <section className="py-16 sm:py-20">
         <PageContainer className="space-y-10">
           <SectionHeading
             eyebrow="01 / Platform Vision"
-            title="What is Designed to Scale?"
+            title="What is SystemVerse?"
             description="An engineering workspace built to move beyond memorizing interview diagrams—combining deep fundamentals, visual system modeling, and controlled experiments."
             align="center"
           />

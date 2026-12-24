@@ -1,0 +1,125 @@
+import { defineModule, makeDuration } from './types';
+
+export const module01 = defineModule({
+  id: 'foundations-of-system-design',
+  number: 1,
+  title: 'Foundations of System Design',
+  shortDescription:
+    'Reason about requirements, scalability, availability, latency, and estimation before drafting any architecture.',
+  description:
+    'Every resilient distributed system starts with disciplined problem framing. This module establishes the core vocabulary, mental models, mathematical estimation techniques, and structured interview framework used by senior architects to evaluate trade-offs under real-world constraints.',
+  difficulty: 'Beginner',
+  iconId: 'compass',
+  learningObjectives: [
+    { id: 'm1-obj-1', text: 'Distinguish functional features from measurable non-functional quality attributes.' },
+    { id: 'm1-obj-2', text: 'Evaluate vertical versus horizontal scaling strategies and their cost profiles.' },
+    { id: 'm1-obj-3', text: 'Quantify traffic, storage, bandwidth, and memory needs via back-of-the-envelope math.' },
+    { id: 'm1-obj-4', text: 'Apply a repeatable step-by-step framework to open-ended system design problems.' },
+  ],
+  chapters: [
+    {
+      id: 'introduction-to-system-design',
+      number: 1,
+      title: 'Introduction to System Design',
+      description: 'Understand what system design encompasses, why trade-offs dominate architectural choices, and how large-scale services evolve over time.',
+      estimatedDuration: makeDuration(15),
+      difficulty: 'Beginner',
+      keywords: ['Architecture', 'Trade-offs', 'Components', 'Scale'],
+      learningObjectives: [
+        { id: 'm1-c1-o1', text: 'Define the goals and scope of modern software system design.' },
+        { id: 'm1-c1-o2', text: 'Recognize how architecture evolves from a single server to distributed tiers.' },
+      ],
+    },
+    {
+      id: 'functional-and-non-functional-requirements',
+      number: 2,
+      title: 'Functional and Non-Functional Requirements',
+      description: 'Translate ambiguous product ideas into concrete user flows and explicit constraints such as latency, durability, and compliance.',
+      estimatedDuration: makeDuration(18),
+      difficulty: 'Beginner',
+      keywords: ['Requirements', 'SLAs', 'Constraints', 'Scope'],
+      learningObjectives: [
+        { id: 'm1-c2-o1', text: 'Separate core user-facing behaviors from system quality attributes.' },
+        { id: 'm1-c2-o2', text: 'Ask clarifying questions that uncover hidden scaling bottlenecks early.' },
+      ],
+    },
+    {
+      id: 'scalability-vertical-vs-horizontal',
+      number: 3,
+      title: 'Scalability: Vertical vs Horizontal',
+      description: 'Compare scaling up bigger hardware against scaling out across commodity machines, including statelessness and coordination costs.',
+      estimatedDuration: makeDuration(20),
+      difficulty: 'Beginner',
+      keywords: ['Scale Up', 'Scale Out', 'Stateless', 'Elasticity'],
+      learningObjectives: [
+        { id: 'm1-c3-o1', text: 'Identify hardware ceilings and single points of failure in vertical scaling.' },
+        { id: 'm1-c3-o2', text: 'Explain why stateless services simplify horizontal scaling.' },
+      ],
+    },
+    {
+      id: 'availability-reliability-and-fault-tolerance',
+      number: 4,
+      title: 'Availability, Reliability, and Fault Tolerance',
+      description: 'Explore uptime nines, mean time between failures, redundancy math, and the difference between surviving faults and preventing them.',
+      estimatedDuration: makeDuration(22),
+      difficulty: 'Beginner',
+      keywords: ['Uptime', 'MTBF', 'MTTR', 'Redundancy'],
+      learningObjectives: [
+        { id: 'm1-c4-o1', text: 'Calculate composite availability across serial and parallel dependencies.' },
+        { id: 'm1-c4-o2', text: 'Distinguish reliability guarantees from raw availability percentages.' },
+      ],
+    },
+    {
+      id: 'latency-vs-throughput',
+      number: 5,
+      title: 'Latency vs Throughput',
+      description: 'Analyze response time percentiles (p50, p95, p99), concurrency limits, queuing effects, and why optimizing one can hurt the other.',
+      estimatedDuration: makeDuration(20),
+      difficulty: 'Beginner',
+      keywords: ['p99', 'Throughput', 'Tail Latency', 'Percentiles'],
+      learningObjectives: [
+        { id: 'm1-c5-o1', text: 'Explain why averages hide tail-latency regressions at scale.' },
+        { id: 'm1-c5-o2', text: 'Reason about saturation points where latency spikes nonlinearly.' },
+      ],
+    },
+    {
+      id: 'capacity-estimation',
+      number: 6,
+      title: 'Capacity Estimation',
+      description: 'Derive peak QPS, read-to-write ratios, memory footprints, disk retention, and ingress/egress bandwidth from product assumptions.',
+      estimatedDuration: makeDuration(25),
+      difficulty: 'Beginner',
+      keywords: ['QPS', 'Storage', 'Bandwidth', 'Sizing'],
+      learningObjectives: [
+        { id: 'm1-c6-o1', text: 'Convert daily active users into average and peak requests per second.' },
+        { id: 'm1-c6-o2', text: 'Size compute, cache, and storage tiers with appropriate headroom.' },
+      ],
+    },
+    {
+      id: 'back-of-the-envelope-calculations',
+      number: 7,
+      title: 'Back-of-the-Envelope Calculations',
+      description: 'Master powers of two, latency constants, and fast mental math shortcuts so your design choices stay grounded in physical reality.',
+      estimatedDuration: makeDuration(22),
+      difficulty: 'Beginner',
+      keywords: ['Mental Math', 'Latency Numbers', 'Powers of 2', 'Approximation'],
+      learningObjectives: [
+        { id: 'm1-c7-o1', text: 'Recall order-of-magnitude latencies for RAM, SSD, disk, and network hops.' },
+        { id: 'm1-c7-o2', text: 'Perform quick unit conversions between bytes, bits, seconds, and months.' },
+      ],
+    },
+    {
+      id: 'system-design-interview-framework',
+      number: 8,
+      title: 'System Design Interview Framework',
+      description: 'Structure design reviews and interviews across requirements, high-level blueprint, deep dives, bottleneck analysis, and trade-offs.',
+      estimatedDuration: makeDuration(20),
+      difficulty: 'Beginner',
+      keywords: ['Framework', 'API Design', 'Deep Dive', 'Trade-offs'],
+      learningObjectives: [
+        { id: 'm1-c8-o1', text: 'Drive an end-to-end architecture conversation within a fixed time budget.' },
+        { id: 'm1-c8-o2', text: 'Communicate assumptions, diagrams, and failure modes clearly.' },
+      ],
+    },
+  ],
+});

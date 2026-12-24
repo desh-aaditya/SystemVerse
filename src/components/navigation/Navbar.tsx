@@ -59,7 +59,7 @@ export function Navbar() {
             />
             <div className="flex flex-col leading-none">
               <span className="text-[15px] font-bold tracking-tight text-bp-text">
-                Designed to Scale
+                SystemVerse
               </span>
               <span className="hidden sm:block mt-0.5 font-mono text-[10px] tracking-wider text-bp-muted">
                 Learn. Design. Simulate.

@@ -19,7 +19,7 @@ export function NotFoundPage() {
           Blueprint route not found
         </h1>
         <p className="text-sm leading-relaxed text-bp-muted">
-          The page you tried to reach does not exist inside Designed to Scale. Check the URL
+          The page you tried to reach does not exist inside SystemVerse. Check the URL
           or return to the home page.
         </p>
         <Link to="/" className={buttonClasses({ variant: 'primary', size: 'md' })}>

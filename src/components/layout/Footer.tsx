@@ -17,10 +17,10 @@ const trackLinks = [
 ];
 
 const roadmapLinks = [
-  { label: 'Interactive Animations', status: 'Phase 2' },
-  { label: 'Architecture Editor', status: 'Phase 3' },
-  { label: 'Simulation Engine', status: 'Phase 4' },
-  { label: 'Auth & Progress Sync', status: 'Phase 5' },
+  { label: 'Course Curriculum', status: 'Phase 2' },
+  { label: 'Interactive Lessons', status: 'Phase 3' },
+  { label: 'Architecture Lab', status: 'Phase 4' },
+  { label: 'Auth & Simulation', status: 'Phase 5' },
 ];
 
 export function Footer() {
@@ -38,7 +38,7 @@ export function Footer() {
                 className="h-8 w-8 rounded-lg shadow-bp-sm"
               />
               <span className="text-[15px] font-bold tracking-tight text-bp-text">
-                Designed to Scale
+                SystemVerse
               </span>
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-bp-muted">
@@ -105,8 +105,8 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-bp-border pt-6 sm:flex-row sm:items-center">
           <p className="text-xs text-bp-muted">
-            &copy; {new Date().getFullYear()} Designed to Scale. Phase 1 — Foundation &amp;
-            Blueprint Studio UI.
+            &copy; {new Date().getFullYear()} SystemVerse. Phase 2 — Course Structure
+            &amp; Curriculum Architecture.
           </p>
           <div className="flex items-center gap-3 font-mono text-[11px] text-bp-muted">
             <span className="inline-flex items-center gap-1.5">
@@ -114,7 +114,7 @@ export function Footer() {
               BLUEPRINT STUDIO
             </span>
             <span aria-hidden="true">·</span>
-            <span>v0.1.0</span>
+            <span>v0.2.0</span>
           </div>
         </div>
       </PageContainer>

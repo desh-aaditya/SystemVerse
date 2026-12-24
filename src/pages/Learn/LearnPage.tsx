@@ -1,120 +1,138 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Layers, Sparkles } from 'lucide-react';
 import { ModuleCard } from '../../components/cards/ModuleCard';
-import { Badge } from '../../components/common/Badge';
-import { SectionHeading } from '../../components/common/SectionHeading';
+import { Button } from '../../components/common/Button';
+import { EmptyState } from '../../components/common/EmptyState';
+import {
+  CurriculumFilters,
+  type SortOrder,
+} from '../../components/curriculum/CurriculumFilters';
+import { CurriculumOverview } from '../../components/curriculum/CurriculumOverview';
+import { LearningPath } from '../../components/curriculum/LearningPath';
 import { PageContainer } from '../../components/layout/PageContainer';
-import { curriculumModules } from '../../data/curriculum/modules';
+import {
+  curriculumModules,
+  getCurriculumStats,
+} from '../../data/curriculum/modules';
+import type { Difficulty } from '../../data/curriculum/types';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
-import type { Difficulty } from '../../types';
-import { cn } from '../../utils/cn';
-
-const difficultyFilters: ReadonlyArray<'All' | Difficulty> = [
-  'All',
-  'Beginner',
-  'Intermediate',
-  'Advanced',
-];
 
 export function LearnPage() {
-  useDocumentTitle('Learn');
-  const [selectedDifficulty, setSelectedDifficulty] = useState<'All' | Difficulty>('All');
+  useDocumentTitle('Learn — System Design Curriculum');
 
-  const totalChapters = useMemo(
-    () => curriculumModules.reduce((sum, mod) => sum + mod.chaptersCount, 0),
-    []
-  );
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedDifficulty, setSelectedDifficulty] = useState<'All' | Difficulty>('All');
+  const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
+
+  const stats = useMemo(() => getCurriculumStats(curriculumModules), []);
 
   const filteredModules = useMemo(() => {
-    if (selectedDifficulty === 'All') return curriculumModules;
-    return curriculumModules.filter((mod) => mod.difficulty === selectedDifficulty);
-  }, [selectedDifficulty]);
+    const query = searchQuery.trim().toLowerCase();
+
+    const matched = curriculumModules.filter((mod) => {
+      const matchesDifficulty =
+        selectedDifficulty === 'All' || mod.difficulty === selectedDifficulty;
+      if (!matchesDifficulty) return false;
+
+      if (!query) return true;
+
+      return (
+        mod.title.toLowerCase().includes(query) ||
+        mod.shortDescription.toLowerCase().includes(query) ||
+        mod.description.toLowerCase().includes(query)
+      );
+    });
+
+    return [...matched].sort((a, b) =>
+      sortOrder === 'asc' ? a.number - b.number : b.number - a.number
+    );
+  }, [searchQuery, selectedDifficulty, sortOrder]);
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' ||
+    selectedDifficulty !== 'All' ||
+    sortOrder !== 'asc';
+
+  const showGroupedLearningPath =
+    searchQuery.trim() === '' &&
+    selectedDifficulty === 'All' &&
+    sortOrder === 'asc';
+
+  const handleReset = () => {
+    setSearchQuery('');
+    setSelectedDifficulty('All');
+    setSortOrder('asc');
+  };
 
   return (
     <div>
-      {/* Header Banner */}
+      {/* Curriculum Header & Controls */}
       <section className="border-b border-bp-border bg-bp-surface bp-grid-bg">
-        <PageContainer className="py-14 sm:py-16">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading
-              as="h1"
-              eyebrow="Structured Curriculum"
-              title="Master System Design from Fundamentals to Advanced Architecture."
-              description="Work through 13 progressive modules engineered to take you from core networking and storage concepts to designing resilient, planet-scale distributed systems."
-            />
+        <PageContainer className="py-14 sm:py-16 space-y-8">
+          <CurriculumOverview stats={stats} />
 
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <div className="rounded-xl border border-bp-border bg-bp-surface px-4 py-3 shadow-bp-sm">
-                <div className="flex items-center gap-2 font-mono text-xs text-bp-muted">
-                  <Layers className="h-3.5 w-3.5 text-bp-primary" aria-hidden="true" />
-                  <span>Modules</span>
-                </div>
-                <p className="mt-1 font-mono text-2xl font-bold text-bp-text">
-                  {curriculumModules.length}
-                </p>
-              </div>
-              <div className="rounded-xl border border-bp-border bg-bp-surface px-4 py-3 shadow-bp-sm">
-                <div className="flex items-center gap-2 font-mono text-xs text-bp-muted">
-                  <BookOpen className="h-3.5 w-3.5 text-bp-secondary" aria-hidden="true" />
-                  <span>Planned Chapters</span>
-                </div>
-                <p className="mt-1 font-mono text-2xl font-bold text-bp-text">
-                  {totalChapters}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Filter Strip + Roadmap Notice */}
-          <div className="mt-8 flex flex-col gap-4 border-t border-bp-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter modules by difficulty">
-              {difficultyFilters.map((level) => {
-                const isActive = selectedDifficulty === level;
-                return (
-                  <button
-                    key={level}
-                    type="button"
-                    onClick={() => setSelectedDifficulty(level)}
-                    aria-pressed={isActive}
-                    className={cn(
-                      'rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition-colors cursor-pointer',
-                      isActive
-                        ? 'border-bp-primary bg-bp-primary text-bp-on-primary'
-                        : 'border-bp-border bg-bp-surface text-bp-muted hover:border-bp-border-strong hover:text-bp-text'
-                    )}
-                  >
-                    {level}
-                  </button>
-                );
-              })}
-            </div>
-
-            <Badge variant="primary">
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
-              Lesson content &amp; progress sync arrive in Phase 2
-            </Badge>
-          </div>
+          <CurriculumFilters
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            selectedDifficulty={selectedDifficulty}
+            onDifficultyChange={setSelectedDifficulty}
+            sortOrder={sortOrder}
+            onSortOrderChange={setSortOrder}
+            hasActiveFilters={hasActiveFilters}
+            onReset={handleReset}
+          />
         </PageContainer>
       </section>
 
-      {/* Modules Grid */}
+      {/* Curriculum Body */}
       <section className="py-12 sm:py-16">
-        <PageContainer>
-          <div className="mb-6 flex items-center justify-between">
-            <p className="font-mono text-xs text-bp-muted">
-              Showing <span className="font-semibold text-bp-text">{filteredModules.length}</span>{' '}
-              of {curriculumModules.length} modules
+        <PageContainer className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-mono text-xs text-bp-muted" aria-live="polite">
+              Showing{' '}
+              <span className="font-semibold text-bp-text">
+                {filteredModules.length}
+              </span>{' '}
+              of {stats.totalModules} modules
+              {selectedDifficulty !== 'All' && (
+                <>
+                  {' '}
+                  in <span className="text-bp-primary">{selectedDifficulty}</span>
+                </>
+              )}
+              {searchQuery.trim() !== '' && (
+                <>
+                  {' '}
+                  matching &ldquo;<span className="text-bp-text">{searchQuery.trim()}</span>
+                  &rdquo;
+                </>
+              )}
             </p>
-            <p className="hidden sm:block font-mono text-xs text-bp-muted">
-              Progress indicators are placeholders for future tracking
+            <p className="font-mono text-xs text-bp-muted">
+              {showGroupedLearningPath
+                ? 'Grouped by difficulty progression'
+                : `Sorted by module number (${sortOrder === 'asc' ? 'ascending' : 'descending'})`}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredModules.map((module) => (
-              <ModuleCard key={module.id} module={module} />
-            ))}
-          </div>
+          {filteredModules.length === 0 ? (
+            <EmptyState
+              title="No matching modules found"
+              description="Try broadening your search terms, switching difficulty levels, or clearing all filters to browse the full 13-module curriculum."
+              action={
+                <Button variant="primary" size="sm" onClick={handleReset}>
+                  Clear all filters
+                </Button>
+              }
+            />
+          ) : showGroupedLearningPath ? (
+            <LearningPath modules={filteredModules} />
+          ) : (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {filteredModules.map((module) => (
+                <ModuleCard key={module.id} module={module} />
+              ))}
+            </div>
+          )}
         </PageContainer>
       </section>
     </div>
