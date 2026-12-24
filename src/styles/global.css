@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bp-bg: var(--bp-bg);
+  --color-bp-surface: var(--bp-surface);
+  --color-bp-surface-secondary: var(--bp-surface-secondary);
+  --color-bp-text: var(--bp-text-primary);
+  --color-bp-muted: var(--bp-text-secondary);
+  --color-bp-primary: var(--bp-accent-primary);
+  --color-bp-primary-hover: var(--bp-accent-primary-hover);
+  --color-bp-primary-soft: var(--bp-accent-primary-soft);
+  --color-bp-on-primary: var(--bp-on-primary);
+  --color-bp-secondary: var(--bp-accent-secondary);
+  --color-bp-secondary-soft: var(--bp-accent-secondary-soft);
+  --color-bp-highlight: var(--bp-highlight);
+  --color-bp-highlight-soft: var(--bp-highlight-soft);
+  --color-bp-success: var(--bp-success);
+  --color-bp-success-soft: var(--bp-success-soft);
+  --color-bp-error: var(--bp-error);
+  --color-bp-error-soft: var(--bp-error-soft);
+  --color-bp-border: var(--bp-border);
+  --color-bp-border-strong: var(--bp-border-strong);
+
+  --shadow-bp-sm: var(--bp-shadow-sm);
+  --shadow-bp-md: var(--bp-shadow-md);
+  --shadow-bp-lg: var(--bp-shadow-lg);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bp-bg);
+    color: var(--bp-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bp-bg);
+    color: var(--bp-text-primary);
+    overflow-x: hidden;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  *,
+  *::before,
+  *::after {
+    border-color: var(--bp-border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bp-accent-primary);
+    outline-offset: 2px;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Blueprint engineering grid backgrounds */
+.bp-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--bp-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bp-grid-hero {
+  background-image:
+    linear-gradient(to right, var(--bp-grid-line-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-grid-line-strong) 1px, transparent 1px),
+    linear-gradient(to right, var(--bp-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-grid-line) 1px, transparent 1px);
+  background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+}
+
+.bp-dot-bg {
+  background-image: radial-gradient(circle, var(--bp-border-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Architecture diagram packet animation */
+@keyframes bp-flow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.bp-flow-line {
+  stroke-dasharray: 5 7;
+  animation: bp-flow-dash 1.3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .bp-flow-line {
+    animation: none;
+    stroke-dasharray: 4 4;
+  }
+}

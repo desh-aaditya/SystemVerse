@@ -1,0 +1,76 @@
+/* Blueprint Studio — Design System Tokens */
+
+:root {
+  color-scheme: light;
+
+  /* Core Surfaces */
+  --bp-bg: #f4f6fa;
+  --bp-surface: #ffffff;
+  --bp-surface-secondary: #edf1f7;
+
+  /* Typography */
+  --bp-text-primary: #17243a;
+  --bp-text-secondary: #65738a;
+
+  /* Accents & Semantic */
+  --bp-accent-primary: #356ae6;
+  --bp-accent-primary-hover: #2956c5;
+  --bp-accent-primary-soft: rgba(53, 106, 230, 0.1);
+  --bp-on-primary: #ffffff;
+  --bp-accent-secondary: #16b8c4;
+  --bp-accent-secondary-soft: rgba(22, 184, 196, 0.12);
+  --bp-highlight: #f59e55;
+  --bp-highlight-soft: rgba(245, 158, 85, 0.14);
+  --bp-success: #239b70;
+  --bp-success-soft: rgba(35, 155, 112, 0.12);
+  --bp-error: #e45c67;
+  --bp-error-soft: rgba(228, 92, 103, 0.12);
+
+  /* Borders & Grid */
+  --bp-border: #dce3ed;
+  --bp-border-strong: #c5d0df;
+  --bp-grid-line: rgba(23, 36, 58, 0.055);
+  --bp-grid-line-strong: rgba(53, 106, 230, 0.08);
+  --bp-shadow-sm: 0 1px 2px rgba(23, 36, 58, 0.05);
+  --bp-shadow-md: 0 6px 20px rgba(23, 36, 58, 0.06), 0 1px 3px rgba(23, 36, 58, 0.04);
+  --bp-shadow-lg: 0 14px 32px rgba(23, 36, 58, 0.08), 0 2px 6px rgba(23, 36, 58, 0.04);
+  --bp-nav-bg: rgba(244, 246, 250, 0.88);
+}
+
+.dark,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --bp-bg: #101827;
+  --bp-surface: #192538;
+  --bp-surface-secondary: #202f43;
+
+  /* Typography */
+  --bp-text-primary: #f1f5fc;
+  --bp-text-secondary: #9baac0;
+
+  /* Accents & Semantic */
+  --bp-accent-primary: #6c9bff;
+  --bp-accent-primary-hover: #82abff;
+  --bp-accent-primary-soft: rgba(108, 155, 255, 0.14);
+  --bp-on-primary: #0d1626;
+  --bp-accent-secondary: #36d5df;
+  --bp-accent-secondary-soft: rgba(54, 213, 223, 0.14);
+  --bp-highlight: #ffb36b;
+  --bp-highlight-soft: rgba(255, 179, 107, 0.14);
+  --bp-success: #39c99a;
+  --bp-success-soft: rgba(57, 201, 154, 0.14);
+  --bp-error: #ff737e;
+  --bp-error-soft: rgba(255, 115, 126, 0.14);
+
+  /* Borders & Grid */
+  --bp-border: #2b3a50;
+  --bp-border-strong: #3b4f6c;
+  --bp-grid-line: rgba(155, 170, 192, 0.07);
+  --bp-grid-line-strong: rgba(108, 155, 255, 0.09);
+  --bp-shadow-sm: 0 1px 2px rgba(7, 12, 22, 0.35);
+  --bp-shadow-md: 0 8px 24px rgba(7, 12, 22, 0.38), 0 1px 3px rgba(7, 12, 22, 0.25);
+  --bp-shadow-lg: 0 16px 36px rgba(7, 12, 22, 0.48), 0 2px 6px rgba(7, 12, 22, 0.3);
+  --bp-nav-bg: rgba(16, 24, 39, 0.88);
+}
