@@ -55,7 +55,7 @@ export function ModuleCard({ module }: ModuleCardProps) {
         </div>
 
         <Link
-          to={`/learn/${module.id}`}
+          to={`/learn?module=${module.id}`}
           className={buttonClasses({
             variant: 'outline',
             size: 'sm',

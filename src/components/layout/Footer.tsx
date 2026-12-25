@@ -10,17 +10,17 @@ const platformLinks = [
 ];
 
 const trackLinks = [
-  { label: 'Foundations & Networking', to: '/learn/foundations-of-system-design' },
-  { label: 'Databases & Caching', to: '/learn/databases-and-data-storage' },
-  { label: 'Distributed Systems', to: '/learn/distributed-systems' },
-  { label: 'Cloud & Patterns', to: '/learn/advanced-system-design-patterns' },
+  { label: 'Foundations & Networking', to: '/learn?module=foundations-of-system-design' },
+  { label: 'Databases & Caching', to: '/learn?module=databases-and-data-storage' },
+  { label: 'Distributed Systems', to: '/learn?module=distributed-systems' },
+  { label: 'Cloud & Patterns', to: '/learn?module=advanced-system-design-patterns' },
 ];
 
 const roadmapLinks = [
-  { label: 'Course Curriculum', status: 'Phase 2' },
   { label: 'Interactive Lessons', status: 'Phase 3' },
-  { label: 'Architecture Lab', status: 'Phase 4' },
-  { label: 'Auth & Simulation', status: 'Phase 5' },
+  { label: 'Animation Engine', status: 'Phase 4' },
+  { label: 'Architecture Lab', status: 'Phase 5' },
+  { label: 'Auth & Simulation', status: 'Phase 6' },
 ];
 
 export function Footer() {
@@ -105,8 +105,8 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-bp-border pt-6 sm:flex-row sm:items-center">
           <p className="text-xs text-bp-muted">
-            &copy; {new Date().getFullYear()} SystemVerse. Phase 2 — Course Structure
-            &amp; Curriculum Architecture.
+            &copy; {new Date().getFullYear()} SystemVerse. Phase 3 — Interactive Learning
+            Experience.
           </p>
           <div className="flex items-center gap-3 font-mono text-[11px] text-bp-muted">
             <span className="inline-flex items-center gap-1.5">
@@ -114,7 +114,7 @@ export function Footer() {
               BLUEPRINT STUDIO
             </span>
             <span aria-hidden="true">·</span>
-            <span>v0.2.0</span>
+            <span>v0.3.0</span>
           </div>
         </div>
       </PageContainer>
